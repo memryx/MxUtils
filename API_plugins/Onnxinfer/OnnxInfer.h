@@ -40,7 +40,6 @@ class OnnxInfer : public PrePost{
         bool dynamic_out = false;
 
         void init_obj(const OrtApi g_ort, onnx_struct& onnx_obj,size_t size, Mode mode);
-        std::vector<Ort::Value> inputTensors;
         std::vector<Ort::Value> outputTensors;
         std::thread infer_thread;
     public:

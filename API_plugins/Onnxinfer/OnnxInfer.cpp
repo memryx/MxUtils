@@ -113,6 +113,10 @@ OnnxInfer::OnnxInfer(const char* _model_path, const std::vector<size_t>& out_siz
 
 void OnnxInfer::runinference(std::vector<MX::Types::FeatureMap<float>*> input, std::vector<MX::Types::FeatureMap<float>*> output){
 
+    // Ort tensors alias caller-owned FeatureMap buffers; bind anew for each call.
+    std::vector<Ort::Value> inputTensors;
+    inputTensors.reserve(num_input_nodes);
+
     for (size_t i = 0; i < num_input_nodes; i++)
     {
         inputTensors.emplace_back(Ort::Value::CreateTensor<float>(
